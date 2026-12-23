@@ -8,7 +8,6 @@ extern "C" void swift_maple();
 
 int main() {
     ivory_harbor::min_of_two();
-    ivory_harbor::sum_odds();
     ivory_harbor::sort_small();
     misty_thicket();
     golden_willow();

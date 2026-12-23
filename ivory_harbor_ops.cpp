@@ -8,14 +8,6 @@ void min_of_two() {
     (void)m;
 }
 
-void sum_odds() {
-    int acc = 0;
-    for (int i = 1; i <= 10; ++i) {
-        if (i % 2 != 0) acc += i;
-    }
-    (void)acc;
-}
-
 void sort_small() {
     int values[4] = {9, 3, 7, 1};
     for (int i = 0; i < 4; ++i) {
