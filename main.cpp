@@ -9,7 +9,6 @@ extern "C" void swift_maple();
 int main() {
     ivory_harbor::min_of_two();
     ivory_harbor::find_all_anagrams_sliding();
-    ivory_harbor::rotate_image_layers_clockwise();
     misty_thicket();
     golden_willow();
     noble_marble();

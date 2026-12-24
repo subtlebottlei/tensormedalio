@@ -27,22 +27,4 @@ void find_all_anagrams_sliding() {
     (void)starts.size();
 }
 
-void rotate_image_layers_clockwise() {
-    std::vector<std::vector<int>> m = {{1, 2, 3, 4, 5}, {6, 7, 8, 9, 10}, {11, 12, 13, 14, 15}, {16, 17, 18, 19, 20}, {21, 22, 23, 24, 25}};
-    int n = static_cast<int>(m.size());
-    for (int layer = 0; layer < n / 2; ++layer) {
-        int first = layer, last = n - 1 - layer;
-        for (int i = first; i < last; ++i) {
-            int offset = i - first;
-            int top = m[first][i];
-            m[first][i] = m[last - offset][first];
-            m[last - offset][first] = m[last][last - offset];
-            m[last][last - offset] = m[i][last];
-            m[i][last] = top;
-        }
-    }
-    int result = m[0][0] + m[0][4] * 2 + m[4][0] * 3 + m[4][4] * 4 + m[2][2];
-    (void)result;
-}
-
 }
