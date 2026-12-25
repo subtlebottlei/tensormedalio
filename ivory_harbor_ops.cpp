@@ -45,27 +45,6 @@ void rotate_image_layers_clockwise() {
     (void)result;
 }
 
-void count_lfu_cache_hits() {
-    const int capacity = 2;
-    std::vector<int> keys, freq, age;
-    int hits = 0, tick = 0;
-    for (int key : {2, 2, 1, 3, 2, 3, 4, 3}) {
-        tick++;
-        int pos = -1;
-        for (std::size_t i = 0; i < keys.size(); ++i) if (keys[i] == key) pos = static_cast<int>(i);
-        if (pos >= 0) { hits++; freq[pos]++; age[pos] = tick; continue; }
-        if (static_cast<int>(keys.size()) == capacity) {
-            int victim = 0;
-            for (std::size_t i = 1; i < keys.size(); ++i)
-                if (freq[i] < freq[victim] || (freq[i] == freq[victim] && age[i] < age[victim])) victim = static_cast<int>(i);
-            keys.erase(keys.begin() + victim); freq.erase(freq.begin() + victim); age.erase(age.begin() + victim);
-        }
-        keys.push_back(key); freq.push_back(1); age.push_back(tick);
-    }
-    int result = hits;
-    (void)result;
-}
-
 void sum_each_matrix_diagonal() {
     std::vector<std::vector<int>> m = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}, {13, 14, 15, 16}};
     int n = static_cast<int>(m.size());

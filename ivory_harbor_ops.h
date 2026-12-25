@@ -9,7 +9,6 @@ namespace ivory_harbor {
     void min_of_two();
     void find_all_anagrams_sliding();
     void rotate_image_layers_clockwise();
-    void count_lfu_cache_hits();
     void sum_each_matrix_diagonal();
     void goat_latin_transform();
 
