@@ -66,4 +66,36 @@ void count_lfu_cache_hits() {
     (void)result;
 }
 
+void sum_each_matrix_diagonal() {
+    std::vector<std::vector<int>> m = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}, {13, 14, 15, 16}};
+    int n = static_cast<int>(m.size());
+    std::vector<int> diag_sums(static_cast<std::size_t>(2 * n - 1), 0);
+    for (int r = 0; r < n; ++r)
+        for (int c = 0; c < n; ++c) diag_sums[r + c] += m[r][c];
+    int largest = 0;
+    for (int s : diag_sums) if (s > largest) largest = s;
+    int result = largest;
+    (void)result;
+}
+
+void goat_latin_transform() {
+    std::string sentence = "I speak Goat Latin";
+    const std::string vowels = "aeiouAEIOU";
+    std::string result, word;
+    int index = 0;
+    for (std::size_t i = 0; i <= sentence.size(); ++i) {
+        if (i < sentence.size() && sentence[i] != ' ') { word.push_back(sentence[i]); continue; }
+        if (!word.empty()) {
+            ++index;
+            std::string converted = vowels.find(word[0]) != std::string::npos ? word : word.substr(1) + word[0];
+            converted += "ma";
+            converted.append(static_cast<std::size_t>(index), 'a');
+            if (!result.empty()) result.push_back(' ');
+            result += converted;
+            word.clear();
+        }
+    }
+    (void)result;
+}
+
 }
