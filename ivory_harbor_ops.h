@@ -11,6 +11,8 @@ namespace ivory_harbor {
     void rotate_image_layers_clockwise();
     void sum_each_matrix_diagonal();
     void goat_latin_transform();
+    void count_lfu_cache_hits();
+    void simulate_asteroid_collisions();
 
 }
 

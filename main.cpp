@@ -12,6 +12,8 @@ int main() {
     ivory_harbor::rotate_image_layers_clockwise();
     ivory_harbor::sum_each_matrix_diagonal();
     ivory_harbor::goat_latin_transform();
+    ivory_harbor::count_lfu_cache_hits();
+    ivory_harbor::simulate_asteroid_collisions();
     misty_thicket();
     golden_willow();
     noble_marble();

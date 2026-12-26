@@ -77,4 +77,43 @@ void goat_latin_transform() {
     (void)result;
 }
 
+void count_lfu_cache_hits() {
+    const int capacity = 2;
+    std::vector<int> keys, freq, age;
+    int hits = 0, tick = 0;
+    for (int key : {2, 2, 1, 3, 2, 3, 4, 3}) {
+        tick++;
+        int pos = -1;
+        for (std::size_t i = 0; i < keys.size(); ++i) if (keys[i] == key) pos = static_cast<int>(i);
+        if (pos >= 0) { hits++; freq[pos]++; age[pos] = tick; continue; }
+        if (static_cast<int>(keys.size()) == capacity) {
+            int victim = 0;
+            for (std::size_t i = 1; i < keys.size(); ++i)
+                if (freq[i] < freq[victim] || (freq[i] == freq[victim] && age[i] < age[victim])) victim = static_cast<int>(i);
+            keys.erase(keys.begin() + victim); freq.erase(freq.begin() + victim); age.erase(age.begin() + victim);
+        }
+        keys.push_back(key); freq.push_back(1); age.push_back(tick);
+    }
+    int result = hits;
+    (void)result;
+}
+
+void simulate_asteroid_collisions() {
+    std::vector<int> asteroids = {5, 10, -5, -12, 8, -8, 3, -4, 6};
+    std::vector<int> survivors;
+    for (int rock : asteroids) {
+        bool destroyed = false;
+        while (rock < 0 && !survivors.empty() && survivors.back() > 0) {
+            if (survivors.back() < -rock) { survivors.pop_back(); continue; }
+            if (survivors.back() == -rock) survivors.pop_back();
+            destroyed = true;
+            break;
+        }
+        if (!destroyed) survivors.push_back(rock);
+    }
+    int result = static_cast<int>(survivors.size()) * 100;
+    for (int s : survivors) result += s;
+    (void)result;
+}
+
 }
